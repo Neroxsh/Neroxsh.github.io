@@ -5277,3 +5277,7 @@ html[data-theme="dark"] .portfolio-refined .hero-honors {
 
 
 .bank-work{padding:42px 0 56px;max-width:950px}.bank-work h3{font-size:clamp(23px,3vw,36px);line-height:1.35;margin:14px 0 20px}.bank-work p:not(.project-overline){font-size:16px;line-height:1.9;color:#dceaff;margin:10px 0}.bank-next{border-top:1px solid #ffffff47;padding-top:42px}@media(max-width:800px){.bank-next>div:first-child{display:none}}
+.portfolio-v3 .experience-company h3{font-size:clamp(32px,3.15vw,48px);font-weight:750;line-height:1.25;letter-spacing:-.025em;margin:9px 0 0;text-wrap:balance}
+.portfolio-v3 .experience-company span,.portfolio-v3 .experience-company time{font-size:15px}
+.portfolio-v3 .bank-next{margin-top:52px}
+@media(max-width:1080px){.portfolio-v3 .experience-head{grid-template-columns:1fr;gap:28px}.portfolio-v3 .bank-next>div:first-child{display:none}.portfolio-v3 .experience-company{grid-template-columns:1fr}.portfolio-v3 .experience-company time{grid-column:1;grid-row:auto;margin-top:8px}.portfolio-v3 .experience-company h3{font-size:clamp(25px,7.2vw,36px)}}
