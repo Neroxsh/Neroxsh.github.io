@@ -3,6 +3,9 @@
 
   const translations = {
     en: {
+      "xft.title":"Xingfantuan",
+      "xft.desc":"A campus dining guide maintained by students. Browse stalls by floor, compare prices and read reviews. Students submit photos and moderators can use vision agents to transcribe menus before publishing from a desktop dashboard.",
+      "xft.visit":"Visit website ↗",
       "brand.name": "Stefanie Xing",
       "nav.honors": "Honors",
       "nav.experience": "Internship",
@@ -60,10 +63,10 @@
       "detail.architecture": "Architecture",
       "detail.method": "Method",
       "detail.result": "Result",
-      "paper.sqlequ.lead": "SQLEq-O1 trains a compact, locally deployable reasoner for SQL equivalence. Instead of treating agreement on a finite database or surface-level structural similarity as semantic evidence, it learns the decision boundary from formal labels, distilled verification traces, and verifiable rewards.",
+      "paper.sqlequ.lead": "Two queries agree on one database. Will they agree on another? SQLEqu-O1 trains compact models to reason about SQL equivalence.",
       "paper.sqlequ.problem": "Execution testing can only show that two queries agree on observed database instances; it cannot prove semantic equivalence. SMT-based tools such as VeriEQL can suffer state-space explosion on nested, aggregated, and compositionally complex SQL. Prompted LLMs are costly and unstable, while small models readily learn keyword overlap and structural resemblance as shortcuts.",
-      "paper.sqlequ.method": "The data pipeline follows two complementary tracks. Human-written LeetCode solutions preserve realistic compositional complexity, while multiple Text-to-SQL models generate intra-instance SynSQL candidates to expand hard-negative coverage. VeriEQL formally labels every pair; a teacher then produces verification traces, and only traces consistent with the formal label are retained. Balanced sampling yields the 60K-pair CoRE-SQL corpus. Training uses a 30% SFT warm-up followed by 70% GRPO, with sparse rewards for the final label and output format.",
-      "paper.sqlequ.result": "On Qwen2.5-Coder-1.5B, GRPO raises LeetCode-Hard GM from 73.60 under full SFT to 89.38. The same model reaches 76.77 GM on the source-disjoint Calcite+Spider-DAIL benchmark, for an average GM of 83.08 across the two test sets. Ablations attribute the gain to formally verified hard pairs, explicit reasoning traces, and reinforcement-stage boundary calibration.",
+      "paper.sqlequ.method": "EquiSQL-60K contains 60,152 pairs from human LeetCode solutions and SynSQL candidates. Bounded verification with VeriEQL, counterexample replay and stratified filtering support curriculum fine-tuning on checked traces. AF-GRPO dynamically reweights positive and negative examples.",
+      "paper.sqlequ.result": "Across LeetCode-Hard, Calcite+Spider-DAIL and BIRD-EquBench, the 1.5B and 1.7B models average 75.54% and 77.91% GM, respectively.",
       "paper.manuscript": "Manuscript under review",
       "paper.uniql.lead": "UniQL studies how the same natural-language intent is realized across heterogeneous database systems, rather than comparing unrelated samples from different databases. Every question is paired with executable SQL in 16 dialects under aligned schemas and database contents.",
       "paper.uniql.problem": "Text-to-SQL benchmarks remain centered on SQLite, although production systems differ in type systems, built-in functions, identifier rules, and execution semantics. When dialects are evaluated on different questions and data, model failures cannot be separated into semantic difficulty and dialect-specific weakness.",

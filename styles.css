@@ -5274,3 +5274,5 @@ html[data-theme="dark"] .portfolio-refined .hero-honors {
     font-size: 9.5px;
   }
 }
+
+.xft{display:grid;grid-template-columns:1fr 230px;align-items:center;gap:7%;padding:42px 8%;background:linear-gradient(122deg,#e2edff,#fff4e6);color:#1b2c4c;margin-top:44px;border-radius:26px}.xft h3{font-size:40px;margin:12px 0}.xft p{max-width:33em;line-height:1.85;margin:0 0 25px}.xft a{color:#354f96;font-weight:650}.xft video{width:100%;border-radius:20px;box-shadow:0 18px 38px #26395b30}@media(max-width:700px){.xft{grid-template-columns:1fr;gap:32px;padding:28px}.xft video{max-width:260px;justify-self:center}}

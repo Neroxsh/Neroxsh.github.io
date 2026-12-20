@@ -241,26 +241,26 @@
         <div class="subsection-heading"><span>01</span><h3 data-i18n="work.papers">研究论文</h3><p>SQL REASONING · DIALECT GENERALIZATION · FORMAL VERIFICATION</p></div>
         <div class="paper-stage" data-paper-stage role="list">
           <article class="paper-panel paper-panel--cobalt" data-paper-id="sqlequ" tabindex="0" role="listitem">
-            <div class="paper-meta"><span>P.01</span><div class="paper-venue"><strong>EMNLP 2026</strong><small>UNDER REVIEW</small></div></div>
-            <h4>SQLEq-O1</h4>
-            <p class="paper-lead" data-i18n="paper.sqlequ.lead">面向 SQL 等价验证训练可本地部署的轻量推理模型。方法不把有限实例上的执行一致或表面结构相似当作语义证据，而是用形式化标签、验证式推理蒸馏和可验证奖励学习等价与不等价的决策边界。</p>
+            <div class="paper-meta"><span>P.01</span><div class="paper-venue"><strong>Manuscript</strong><small>UNDER REVIEW</small></div></div>
+            <h4>SQLEqu-O1</h4>
+            <p class="paper-lead" data-i18n="paper.sqlequ.lead">两条 SQL 在同一份数据上返回相同结果，换一份数据还成立吗？SQLEqu-O1 训练轻量模型判断查询是否语义等价，并给出推理过程。</p>
             <div class="paper-metrics">
-              <span><strong>60K</strong><small>CoRE-SQL</small></span>
-              <span><strong>89.38</strong><small>LeetCode-Hard GM</small></span>
-              <span><strong>1.5B</strong><small>Compact Verifier</small></span>
+              <span><strong>60K</strong><small>EquiSQL-60K</small></span>
+              <span><strong>77.91%</strong><small>Avg. GM · 1.7B</small></span>
+              <span><strong>75.54%</strong><small>Avg. GM · 1.5B</small></span>
             </div>
             <figure class="paper-framework">
-              <a href="public/assets/papers/sqlequ-o1-framework.webp" target="_blank" rel="noreferrer" title="查看原图" aria-label="查看 SQLEq-O1 框架原图">
-                <img src="public/assets/papers/sqlequ-o1-framework.webp" alt="SQLEq-O1 数据构造与两阶段训练框架" loading="lazy">
+              <a href="public/assets/papers/sqlequ-o1-framework.webp" target="_blank" rel="noreferrer" title="查看原图" aria-label="查看 SQLEqu-O1 框架原图">
+                <img src="public/assets/papers/sqlequ-o1-framework.webp" alt="SQLEqu-O1 数据构造与两阶段训练框架" loading="lazy">
                 <span class="paper-framework-expand" aria-hidden="true"><i data-lucide="maximize-2"></i></span>
               </a>
             </figure>
             <div class="paper-detail">
               <div><span data-i18n="detail.problem">问题</span><p data-i18n="paper.sqlequ.problem">执行测试只能说明两条查询在有限数据库实例上结果相同，无法证明语义等价；VeriEQL 等 SMT 验证器面对深层嵌套、聚合与复杂关系组合时又容易出现状态空间爆炸。提示式大模型推理成本较高且输出不稳定，小模型则容易把关键词共现或结构重合学成捷径。</p></div>
-              <div><span data-i18n="detail.method">方法</span><p data-i18n="paper.sqlequ.method">数据侧采用双轨构造：一条轨道挖掘 LeetCode 同题的人写多解，保留真实查询的组合复杂度；另一条从 SynSQL 出发，由多个 Text-to-SQL 模型生成候选并在实例内配对，以扩充难负例。所有查询对由 VeriEQL 给出形式化标签，再蒸馏并筛选与标签一致的验证式推理，按类别平衡形成 60K 对 CoRE-SQL；训练采用 30% SFT Warm-up 与 70% GRPO，稀疏奖励只检查答案标签和输出格式。</p></div>
-              <div><span data-i18n="detail.result">结果</span><p data-i18n="paper.sqlequ.result">在 Qwen2.5-Coder-1.5B 上，GRPO 将 LeetCode-Hard 的 GM 从全量 SFT 的 73.60 提升至 89.38；在来源隔离的 Calcite+Spider-DAIL 上取得 76.77 GM，两个测试集平均 GM 达 83.08。消融结果表明，形式化难例、显式推理轨迹与强化阶段的边界校准均带来稳定收益。</p></div>
+              <div><span data-i18n="detail.method">方法</span><p data-i18n="paper.sqlequ.method">EquiSQL-60K 汇集 60,152 对查询，来自 LeetCode 人工解答和基于 SynSQL 生成的候选。研究使用 VeriEQL 有界验证，回放反例并分层筛选，再用核验过的推理轨迹进行课程式监督微调。AF-GRPO 动态调整正负样本权重。</p></div>
+              <div><span data-i18n="detail.result">结果</span><p data-i18n="paper.sqlequ.result">在 LeetCode-Hard、Calcite+Spider-DAIL 和 BIRD-EquBench 三个基准上，1.5B 和 1.7B 模型的平均 GM 分别为 75.54% 和 77.91%。</p></div>
             </div>
-            <div class="paper-footer"><span data-i18n="paper.manuscript">论文审稿中</span><i data-lucide="sparkles" aria-hidden="true"></i></div>
+            <div class="paper-footer"><a href="public/assets/papers/sqlequ-o1.pdf" target="_blank" rel="noopener">SQLEqu-O1 ↗ PDF</a><i data-lucide="sparkles" aria-hidden="true"></i></div>
           </article>
 
           <article class="paper-panel paper-panel--blue" data-paper-id="uniql" tabindex="0" role="listitem">
@@ -359,6 +359,7 @@
         <p class="section-index">03 · MORE BUILDS</p>
         <h2 id="builds-title" data-i18n="builds.title">更多公开项目</h2>
       </div>
+      <article class="xft"><div><img width="92" src="public/xft/fan-wave.png" alt=""><h3 data-i18n="xft.title">星饭团</h3><p data-i18n="xft.desc">一份同学们共同维护的校园食堂指南。按楼层找窗口，查菜单、价格和评价。学生拍照投稿，管理员可借助视觉助手整理菜单，在桌面端核对发布。</p><a data-i18n="xft.visit" href="https://xingfantuan.xingshihao.site/">访问官网 ↗</a>　<a href="https://github.com/Neroxsh/HeXiaoFan">GitHub ↗</a></div><video aria-label="星饭团 · 北苑见" controls playsinline preload="none" poster="public/xft/cover.jpg" src="public/xft/film.mp4"></video></article>
       <div class="small-projects">
         <article class="small-project small-project--relaydesk">
           <div class="relaydesk-project-copy">
