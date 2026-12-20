@@ -3,9 +3,18 @@
 
   const translations = {
     en: {
-      "xft.title":"Xingfantuan",
-      "xft.desc":"A campus dining guide maintained by students. Browse stalls by floor, compare prices and read reviews. Students submit photos and moderators can use vision agents to transcribe menus before publishing from a desktop dashboard.",
-      "xft.visit":"Visit website ↗",
+      "xft.Detail": "A campus dining guide built with student contributions. Browse stalls by campus and floor, check prices and reviews, and submit menu photos.",
+      "xft.Feature1": "Organize dining halls, stalls and dishes by school and campus",
+      "xft.Feature2": "Review dish names and prices against the photos before publishing",
+      "xft.Feature3": "Process submissions in batches with vision assistants via MCP and CLI",
+      "xft.Live": "Visit website",
+      "xft.Demo": "Product film",
+      "bank.role": "Summer Intern",
+      "bank.company": "Industrial and Commercial Bank of China",
+      "bank.title": "Business analysis and credit review assistant",
+      "bank.body": "Designed and implemented a prototype linking customers, operating cycles, events and evidence. A rules engine handles calculations, retrieval surfaces policy and contract terms, and agents reconcile orders and cross-check risks.",
+      "bank.audit": "Incomplete or conflicting evidence goes to a human reviewer. Role-based access, audit logs and version histories let reviewers trace findings to source documents.",
+
       "brand.name": "Stefanie Xing",
       "nav.honors": "Honors",
       "nav.experience": "Internship",
